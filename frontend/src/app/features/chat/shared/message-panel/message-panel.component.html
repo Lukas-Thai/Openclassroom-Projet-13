@@ -1,0 +1,33 @@
+<div class="message-panel">
+  <div class="messages-container" #scrollContainer>
+    @if (messages.length === 0) {
+      <p class="no-messages">Aucun message pour le moment</p>
+    }
+    @for (msg of messages; track msg.id) {
+      <div class="message" [class.own]="isOwnMessage(msg)" [class.other]="!isOwnMessage(msg)">
+        <div class="message-header">
+          <span class="sender">{{ msg.senderFirstName }} ({{ msg.senderRole }})</span>
+          <span class="time">{{ msg.sentAt | date:'HH:mm' }}</span>
+        </div>
+        <div class="message-content">{{ msg.content }}</div>
+      </div>
+    }
+  </div>
+
+  <div class="input-container">
+    @if (isClosed) {
+      <p class="closed-label">Conversation fermee</p>
+    } @else {
+      <input
+        type="text"
+        [(ngModel)]="newMessage"
+        placeholder="Tapez votre message..."
+        (keyup.enter)="sendMessage()"
+        [disabled]="conversationStatus !== 'ACTIVE'"
+      >
+      <button (click)="sendMessage()" [disabled]="conversationStatus !== 'ACTIVE' || !newMessage.trim()">
+        Envoyer
+      </button>
+    }
+  </div>
+</div>

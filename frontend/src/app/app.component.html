@@ -1,0 +1,10 @@
+@if (sessionService.isLogged) {
+  <header class="app-header">
+    <span class="app-title">YCYW Chat</span>
+    <div class="user-info">
+      <span>{{ sessionService.user?.firstName }} {{ sessionService.user?.lastName }} ({{ getRoleLabel() }})</span>
+      <button (click)="logout()">Deconnexion</button>
+    </div>
+  </header>
+}
+<router-outlet></router-outlet>

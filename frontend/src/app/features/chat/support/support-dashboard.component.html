@@ -1,0 +1,52 @@
+<div class="chat-layout">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h3>Toutes les conversations</h3>
+    </div>
+    <div class="conversation-list">
+      @for (conv of conversations; track conv.id) {
+        <div
+          class="conversation-item"
+          [class.selected]="selectedConversation?.id === conv.id"
+          [class.waiting]="conv.status === 'WAITING'"
+          [class.active]="conv.status === 'ACTIVE'"
+          [class.closed]="conv.status === 'CLOSED'"
+          (click)="selectConversation(conv)"
+        >
+          <div class="conv-info">
+            <div class="conv-number">{{ conv.conversationNumber }}</div>
+            <div class="conv-user">Client: {{ conv.userFirstName }}</div>
+          </div>
+          <div class="conv-status">{{ getStatusLabel(conv.status) }}</div>
+        </div>
+      }
+      @if (conversations.length === 0) {
+        <p class="empty">Aucune conversation</p>
+      }
+    </div>
+  </div>
+
+  <div class="main-panel">
+    @if (selectedConversation) {
+      <div class="chat-header">
+        <span>{{ selectedConversation.conversationNumber }} - Client: {{ selectedConversation.userFirstName }}</span>
+        <span class="status-badge" [class]="selectedConversation.status.toLowerCase()">
+          {{ getStatusLabel(selectedConversation.status) }}
+        </span>
+        @if (selectedConversation.status === 'ACTIVE') {
+          <button class="close-btn" (click)="closeConversation()">Fermer</button>
+        }
+      </div>
+      <app-message-panel
+        [messages]="messages"
+        [currentUserId]="sessionService.user?.id || ''"
+        [conversationStatus]="selectedConversation.status"
+        (messageSent)="onMessageSent($event)"
+      ></app-message-panel>
+    } @else {
+      <div class="no-selection">
+        <p>Selectionnez une conversation</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,17 @@
+# Node
+frontend/node_modules/
+
+# Angular cache
+frontend/.angular/
+
+# Maven build
+backend/target/
+
+# Eclipse IDE
+backend/.settings/
+backend/.project
+backend/.classpath
+
+# OS
+.DS_Store
+Thumbs.db
